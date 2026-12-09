@@ -35,11 +35,15 @@
     spacing: 12pt,
   )
 
-  show enum: e => {
-    for (i, item) in e.children.enumerate() {
-      let n = i + 1
-      block(spacing: 12pt, [#h(2em)#n.#h(0.5em)#item.body])
-    }
+  set enum(
+    indent: 2em,
+    body-indent: 0.5em,
+    number-align: start,
+  )
+  show enum: it => {
+    set enum(indent: 0em)
+    set par(first-line-indent: 0em)
+    it
   }
 
   let h1 = counter("h1")
