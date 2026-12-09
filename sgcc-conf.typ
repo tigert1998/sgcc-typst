@@ -1,4 +1,5 @@
-#import "@preview/cuti:0.2.1": show-cn-fakebold
+#import "@preview/cuti:0.4.0": show-cn-fakebold
+#import "@preview/codly:2.0.0" as codly
 
 #let sgcc-conf(title: [], author: (), doc) = {
   set page(paper: "a4", footer: context {
@@ -15,12 +16,16 @@
   })
 
   show: show-cn-fakebold
+  show: codly.theme("github-light")
+  show raw.where(block: true): codly.new
 
   show figure: set text(size: 12pt)
+  show figure: set par(leading: 8pt, spacing: 8pt)
   show figure.caption: set text(
     font: ((name: "Times New Roman", covers: "latin-in-cjk"), "FZHei-B01"),
     size: 14pt,
   )
+  show figure.caption: set par(leading: 10pt, spacing: 10pt)
   set figure.caption(separator: h(0.5em))
   show figure.where(kind: image): set figure(supplement: [图])
   show figure.where(kind: raw): set figure(supplement: [代码])
