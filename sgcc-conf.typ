@@ -16,10 +16,16 @@
 
   show: show-cn-fakebold
 
+  show figure: set text(size: 12pt)
+  show figure.caption: set text(
+    font: ((name: "Times New Roman", covers: "latin-in-cjk"), "FZHei-B01"),
+    size: 14pt,
+  )
+  set figure.caption(separator: h(0.5em))
   show figure.where(kind: image): set figure(supplement: [图])
   show figure.where(kind: raw): set figure(supplement: [代码])
   show figure.where(kind: table): set figure(supplement: [表])
-  set figure.caption(separator: h(0.5em))
+  show figure.where(kind: table): set figure.caption(position: top)
 
   set text(
     font: ((name: "Times New Roman", covers: "latin-in-cjk"), "FZFangSong-Z02"),
