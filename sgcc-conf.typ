@@ -122,14 +122,16 @@
     )[#context h4.display("（1）")#it.body]]
   }
 
-  align(center)[
-    #v(22pt)
-    #text(size: 22pt, font: "FZXiaoBiaoSong-B05")[#title]
-    #if author.len() > 0 {
-      [#parbreak()#text(size: 16pt)[#author.at(0)]]
-    } else []
-    #v(22pt)
-  ]
+  if title != none {
+    align(center)[
+      #v(22pt)
+      #text(size: 22pt, font: ((name: "Times New Roman", covers: "latin-in-cjk"), "FZXiaoBiaoSong-B05"))[#title]
+      #if author.len() > 0 {
+        [#parbreak()#text(size: 16pt)[#author.at(0)]]
+      } else []
+      #v(22pt)
+    ]
+  } else { [] }
 
   doc
 }
